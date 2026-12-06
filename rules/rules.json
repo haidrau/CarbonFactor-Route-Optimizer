@@ -1,0 +1,80 @@
+{
+  "version": "0.1",
+  "updated": "2026-12-05",
+  "factor_levels": {
+    "activity": {
+      "meaning": "每单位能源/物料的排放（1 kWh 电、1 kg 煤、1 Nm³ 天然气）",
+      "primary_library": "national-ghg-factor-db-v2",
+      "note": "国家温室气体排放因子数据库（第二版，576 因子，本土 267）"
+    },
+    "product": {
+      "meaning": "每单位产品的碳足迹（1 kg 钢、1 台手机、1 辆汽车）",
+      "primary_library": "key-industrial-pcf-db",
+      "fallback": ["cpcd", "china-lca-factor-lib"]
+    }
+  },
+  "purpose_routing": {
+    "export_eu_cbam": {
+      "libraries": ["ecoinvent"],
+      "strategy": "ecoinvent 为主 + 中国本土因子替换中国电力/基础材料",
+      "evidence": "出口合规场景 52.6% 主用 ecoinvent（+Sphera 合计 61.4%），硬约束非偏好"
+    },
+    "domestic": {
+      "libraries": ["key-industrial-pcf-db", "cpcd", "national-ghg-factor-db-v2", "provincial-inventory"],
+      "strategy": "本土库优先"
+    }
+  },
+  "geo_precision_routing": {
+    "national": ["national-ghg-factor-db-v2", "key-industrial-pcf-db", "cpcd"],
+    "provincial": ["provincial-inventory", "zhejiang-energy-db"],
+    "enterprise": {
+      "source": "企业实测数据",
+      "note": "最高优先级，但非本工具提供"
+    }
+  },
+  "product_match_priority": [
+    "key-industrial-pcf-db",
+    "china-lca-factor-lib",
+    "cpcd",
+    "industry_average_fallback"
+  ],
+  "product_match_fallback_note": "行业均值兜底需明确标注（如「化工均值」），评审会降级",
+  "priority_order_product": [
+    "key-industrial-pcf-db",
+    "cpcd",
+    "provincial-inventory",
+    "industry_db",
+    "international_corrected"
+  ],
+  "basic_principles": {
+    "localization_first": "优先国家库/CPCD/重点工业库，禁用未校正国际全球均值",
+    "timeliness_years": 3,
+    "timeliness_note": "超期做敏感性分析",
+    "tech_match": "因子需精确匹配工艺（湿法电极涂布 优于 通用电池工艺）"
+  },
+  "special_scenarios": {
+    "power": "必须采用区域电网因子",
+    "chemical": "专用因子库（如 CPCD 的 rPET 再生涤纶因子）",
+    "finance": "投融资碳排放区分区域电网因子"
+  },
+  "mixing_rules": {
+    "system_model_unified": true,
+    "substitution_documented": true,
+    "substitution_ratio_max": 0.30,
+    "note": "cut-off 与 APOS 不可混用；替换比例 >30% 提示主库选错风险"
+  },
+  "quality_grades": {
+    "5": {"activity": "连续监测+第三方校准", "factor": "国家库/CPCD 实测因子", "scenario": "头部企业 ISO 14067 认证"},
+    "4": {"activity": "间歇监测+台账", "factor": "省级指南/行业库（工艺匹配）", "scenario": "上市公司 ESG 报告"},
+    "3": {"activity": "供应商声明+推估", "factor": "国际库+本土校正", "scenario": "科研论文"},
+    "2": {"activity": "无监测（仅发票）", "factor": "国际库未校正/过时行业均值", "scenario": "未核查企业自评"},
+    "1": {"activity": "理论估算", "factor": "未标注来源文献/商业库", "scenario": "初版草案"}
+  },
+  "check_rules": {
+    "gwp_version_unified": "AR2/AR4/AR5/AR6 不可混用（表数据实测：GWP 库为 AR2 旧值甲烷21/N2O310）",
+    "unit_normalized": "警惕「 KWh」带空格、tC/TJ 与 tC/GJ 差 1000 倍",
+    "timeliness": "≤3 年",
+    "system_model_unified": "cut-off 与 APOS 不可混用",
+    "substitution_ratio": "≤30%"
+  }
+}

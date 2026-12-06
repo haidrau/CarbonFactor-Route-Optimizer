@@ -1,0 +1,16 @@
+﻿name,name_zh,developer,version,data_count,factor_level,geo_cover,industry_cover,license,public_numeric,api,update_freq,official_url,note
+national-ghg-factor-db-v2,国家温室气体排放因子数据库（第二版）,生态环境部+国家统计局,第二版（2026-02-28）,576 因子（本土 267）,activity,全国（24 重点行业）,能源活动/工业过程/农业/废弃物/净购入电力热力/产品碳强度,官方公开,是,网站查询,动态,https://data.ncsc.org.cn/factories/index,活动数据级权威源；含变异系数；英文版已上线
+key-industrial-pcf-db,重点工业产品碳足迹数据库（2.0）,中国工业互联网研究院,2.0（2026-10-28）,40 行业/4200+ 产品/五级分类,product,全国（30+ 省区市）,钢铁/有色/石化/建材/光伏/锂电等 40 行业,免费公益,是,核算对标工具（注册免费）,动态,https://cfpd.caiicloud.com,产品级权威源；企业可注册免费自测自评
+cpcd,CPCD 中国产品全生命周期温室气体排放系数库,生态环境部环境规划院等,动态（覆盖率 84.1% 第一）,多行业产品级系数,product,中国本土,全行业（产品级）,公开+动态更新,是,有,动态,见官方发布,产品级；覆盖率最高
+china-lca-factor-lib,中国全生命周期碳排放系数库,浙江省产品碳足迹服务平台收录,待确认,1007 条（913 条全国级）,product,中国（缺省级细分）,能源/农产品/金属/电子/化工/废弃物/建材/交通/纺织/纸木,平台公开（授权待确认）,否,无,待确认,见浙江省平台,命名=产品名+地区/工艺修饰；只引用指引
+provincial-inventory,省级温室气体清单编制指南,生态环境部,2021,按省,activity,省级,全行业,公开,是,无,静态,指南文件,区域特色产业（如广东陶瓷）
+zhejiang-energy-db,浙江省能源品种数据库,浙江省,2020,2 条（电力/热力）,activity,浙江省,能源,公开,是,无,静态,见浙江省平台,电力 0.5588 KWh / 热力 0.1274 MJ
+tiangong-lca,天工 LCA 数据库,开源社区,动态,持续扩充,product,中国+国际,全行业,开源免费,是,有,动态,见 GitHub,开源免费可引用
+clcd,CLCD 中国生命周期基础数据库,亿科环境,2010 起,600+ 数据集,product,中国本土,能源/金属/化工/建材/运输,商业授权,否,有,动态,见亿科官网,商业授权；仅引用指引
+ipcf,工业产品碳足迹平台,赛迪研究院+东方理工大学+北工大,2026,战略基础设施,product,中国本土,工业产品（已服务比亚迪/晶澳）,商业/公益,否,认证服务,动态,https://www.ipcf.org.cn,国内国际双认证
+ecoinvent,ecoinvent 生命周期数据库,ecoinvent 协会,3.9,26000 数据集/330+ 区域,product,全球,全行业,商业授权,否,有,年度,https://ecoinvent.org,黄金标准；仅引用指引
+gabi-sphera,GaBi / Sphera LCA for Experts,Sphera,动态,全行业,product,全球,全行业,商业授权,否,有,动态,见 Sphera 官网,仅引用指引
+agribalyse,Agribalyse,法国 ADEME,动态,200 农产品/2500 食品,product,法国/欧洲,农业食品,免费,是,有,动态,https://agribalyse.ademe.fr,免费可引用
+defra-greet-useeio,DEFRA / GREET / USEEIO,英/美官方,动态,按库,activity,英国/美国,交通能源/EEIO（Scope3）,免费,是,有,动态,见各官网,免费可引用
+ipcc-efdb-webfire-ember,IPCC EFDB / EPA WebFIRE / Ember,IPCC/EPA/Ember,动态,按库,activity,全球,能源/电力,免费,是,有,动态,见各官网,免费可引用
+iea-emissions,IEA Emissions Factors,IEA,2025/2026,190+ 国电力,activity,全球,电力热力,付费订阅,否,有,年度,见 IEA 官网,付费；仅引用指引

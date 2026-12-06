@@ -1,0 +1,27 @@
+# ===== 内部数据（绝不入开源仓库，避免版权与授权风险）=====
+data/raw_factors.jsonl
+data/*.jsonl
+.dbconfig.txt
+dbconfig.txt
+*.dbconfig*
+.env
+.env.*
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# ===== IDE / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ===== 打包产物（本地留档，不进仓库）=====
+skill.zip
+*.zip

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "carbon-factor-selector": {
+      "command": "python",
+      "args": [
+        "PATH/TO/CarbonFactor-Route-Optimizer/mcp/server.py"
+      ]
+    }
+  }
+}
