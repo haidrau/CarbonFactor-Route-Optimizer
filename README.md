@@ -94,6 +94,10 @@ python mcp/server.py --http           # http 模式（可选，127.0.0.1:8000）
 
 完整规则见 `rules/decision-tree.md`。
 
+配套文档：
+- 上手教程（五步选库一步步怎么走）：**[`docs/tutorial-选对因子库.md`](docs/tutorial-选对因子库.md)**
+- 国内因子库官方链接导航：**[`docs/因子库导航.md`](docs/因子库导航.md)**
+
 ### 目录结构
 
 ```
