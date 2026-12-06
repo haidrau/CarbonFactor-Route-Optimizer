@@ -1,4 +1,5 @@
 # CarbonFactor-Route-Optimizer · 本土碳因子选择器
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > 帮「碳足迹 / 碳核查报告制作人员」回答一个问题：**我这份报告，排放因子该用哪个库、选对了没有？**
 
