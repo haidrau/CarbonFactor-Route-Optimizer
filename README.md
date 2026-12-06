@@ -23,6 +23,19 @@
 
 本项目的差异化：**中国本土因子 + 选库合理性检查**。现有开源的碳因子 MCP（carbon-factor-matcher、GreenCalculus 等）几乎全做欧美因子（ELCD / ecoinvent），没有中国本土库；而中文内容（数据库对比文章）是免费知识、不可执行。本项目补的正是中间这一格：既懂中国本土因子，又能给出能落地的选库建议，帮你把报告做到「审核通过」。
 
+### 典型使用场景
+
+对号入座，看你是不是正卡在下面这些事上：
+
+| 你的角色 | 卡在哪 | 本项目怎么接 |
+|---|---|---|
+| 碳核查机构 / 报告编制人 | 同一产品换了三个库，结果差 50%，评审追问「为什么用这个库」 | 给选库理由 + 数据质量等级，把「选库依据」写进报告 |
+| 企业 ESG / 出口碳足迹负责人 | 客户要 CBAM 或欧盟碳足迹，纠结用 ecoinvent 还是本土库 | 按「出口 / 国内」分流，告诉你中国部分怎么换本土因子 |
+| 出口制造商（光伏、电池、铝材、钢铁） | 产品要过欧盟碳足迹，找不到中国本土产品因子 | 指出「重点工业库 4200+ 产品 → CPCD」的查证路径 |
+| 咨询 / 第三方审核 | 甲方报告因子库用混了（GWP 版本、单位、时效） | 跑一遍合理性自检，列出 5 项检查点 |
+
+一句话：**只要你的活里冒出「这份报告该用哪个排放因子库」，这个仓库就是给你准备的。** 如果你要的是自动算碳，或者已经定死 ecoinvent 一条路走到底，那它帮不上你。
+
 ### 能做什么 / 不能做什么（诚实边界）
 
 | 能力 | 状态 |
@@ -35,20 +48,22 @@
 | 自动完成碳核算 / 生命周期建模 | ❌ 明确不做（那是 LCA 软件的事） |
 | 保证「选对」 | ❌ 只给建议 + 风险提示，最终判断在人 |
 
-### 两种分发形态（按你的工具选）
+### 多种使用形态（按你的工具选）
 
-同一套能力（选库推荐 + 合理性检查）有两种接法，**按你用的 AI 工具选一种**：
+同一套能力（选库推荐 + 合理性检查）有三种使用方式，**按你用的工具或习惯选一种**：
 
-| 你用的工具 | 用哪种 | 怎么接 |
+| 你用的工具 / 偏好 | 用哪种 | 怎么接 |
 |---|---|---|
 | **WorkBuddy** | Skill（推荐） | 技能市场安装「碳足迹本土碳因子选择器」 |
 | **Claude Code**（支持 SKILL.md） | Skill | 把 `skill/` 目录放进项目 / 用户 skills |
 | **豆包 / Cursor / Claude Desktop / Cherry Studio 等** | MCP | 手工导入 `mcp/mcp.json`（改绝对路径） |
+| **不想装任何环境、只要点选** | 在线向导（Web，开发中） | 浏览器打开即用，五步点选出结论 |
 
 - **Skill** 是「给人用的对话问答」：碳核查人员用自然语言直接问「该用哪个库」，无需装任何环境。
 - **MCP** 是「给程序 / Agent 用的标准接口」：适合接进**非 WorkBuddy / 非 SKILL.md 生态**的 AI 工作流（豆包等国内工作台主要走「导入 MCP」），程序化调用三个工具、拿到结构化返回。
+- **在线向导** 是「零门槛的网页选择器」：不用装 Skill / MCP，浏览器打开逐题点选、直接出结论，适合完全不想装环境的用户。**开发中，上线后在本仓库给出入口链接。**
 
-两者底层是**同一份静态资产**（`data/databases.csv` + `rules/rules.json` + `skill/references/`），**不连数据库、零部署成本、零版权风险**。
+Skill 与 MCP 底层是**同一份静态资产**（`data/databases.csv` + `rules/rules.json` + `skill/references/`），**不连数据库、零部署成本、零版权风险**。在线向导与它们规则同源，作为独立 Web 应用另行部署。
 
 ### 用 Skill（对话问答）
 
@@ -163,6 +178,19 @@ The same product's carbon footprint can differ by up to 100% depending on which 
 
 Our differentiator: **China-native factors + selection rationality checks.** Existing open-source carbon-factor MCPs (carbon-factor-matcher, GreenCalculus, etc.) cover almost exclusively Western factors (ELCD / ecoinvent). This project fills the gap in between — **native-factor-aware, executable, and auditable.**
 
+### Typical use cases
+
+See if any of these is you:
+
+| Your role | The sticking point | How this project helps |
+|---|---|---|
+| Verification agency / report author | Same product, three libraries, 50% spread; reviewer asks "why this library?" | Gives selection rationale + data-quality grade so you can document the choice |
+| Corporate ESG / export carbon-footprint lead | Client wants CBAM or EU PCF; torn between ecoinvent and China-native | Splits by export/domestic and shows how to swap in China-specific factors |
+| Export manufacturer (PV, battery, aluminum, steel) | Needs China-native product factors for EU PCF | Points to the "National Industrial 4200+ products → CPCD" lookup path |
+| Consulting / third-party audit | Client mixed libraries (GWP version, unit, timeliness) | Runs a rationality check with 5 checkpoints |
+
+One line: **if "which emission-factor library should this report use?" ever comes up in your work, this repo is for you.** If you want automated carbon accounting, or you've already committed to ecoinvent end-to-end, it won't help.
+
 ### Honest capability boundary
 
 | Capability | Status |
@@ -175,20 +203,22 @@ Our differentiator: **China-native factors + selection rationality checks.** Exi
 | Perform carbon accounting / LCA modeling | ❌ out of scope |
 | Guarantee "the right pick" | ❌ recommendations + flags only; the human decides |
 
-### Two distribution forms (pick by your tool)
+### Multiple ways to use (pick by your tool)
 
-The same capability (library recommendation + rationality check) ships in two forms. Pick one based on the AI tool you use:
+The same capability (library recommendation + rationality check) ships in three forms. Pick one by your tool or preference:
 
-| Your tool | Use | How |
+| Your tool / preference | Use | How |
 |---|---|---|
 | **WorkBuddy** | Skill (recommended) | Install "Carbon Footprint Native Factor Selector" from the skill marketplace |
 | **Claude Code** (supports SKILL.md) | Skill | Put the `skill/` directory into your project / user skills |
 | **Doubao / Cursor / Claude Desktop / Cherry Studio, etc.** | MCP | Hand-import `mcp/mcp.json` (edit the absolute path) |
+| **No setup, just point-and-click** | Online wizard (Web, in development) | Open in browser, five steps, get a result |
 
 - **Skill** is the conversational Q&A for humans: carbon practitioners ask "which library should I use?" in plain language, no environment setup.
 - **MCP** is the standard interface for programs / agents: for AI workflows **outside the WorkBuddy / SKILL.md ecosystem** (domestic workbenches like Doubao primarily import MCP), calling three tools programmatically.
+- **Online wizard** is the zero-friction web picker: no Skill/MCP install, click through the questions in the browser and get a result. **In development; a link will be posted here when live.**
 
-Both read the same static assets (`data/databases.csv` + `rules/rules.json` + `skill/references/`). **No database connection, zero deployment cost, zero licensing risk.**
+Skill and MCP read the same static assets (`data/databases.csv` + `rules/rules.json` + `skill/references/`). **No database connection, zero deployment cost, zero licensing risk.** The online wizard uses the same rules but ships as a separate web app.
 
 ### Quick start (MCP)
 
